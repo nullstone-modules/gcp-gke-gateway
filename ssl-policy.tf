@@ -1,8 +1,9 @@
 // Enforces TLS 1.2+ on the Gateway's HTTPS listener.
 resource "google_compute_ssl_policy" "this" {
-  name            = local.resource_name
-  min_tls_version = "TLS_1_2"
-  profile         = "RESTRICTED"
+  name                      = local.resource_name
+  min_tls_version           = "TLS_1_2"
+  profile                   = "RESTRICTED"
+  post_quantum_key_exchange = "ENABLED"
 }
 
 resource "kubernetes_manifest" "gateway_policy" {

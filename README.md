@@ -13,3 +13,5 @@ In order to support this, this module requires a `certificate-map` connection th
 While the Certificate Map must exist at creation of this Gateway, additional SSL Certificates may be added to the Certificate Map after the Gateway is created.
 
 The Gateway enforces TLS 1.2+ (GCP SSL policy profile `RESTRICTED`); clients on TLS 1.0/1.1 are rejected.
+
+Post-quantum key exchange (X25519MLKEM768) is enabled. Clients that don't support it fall back to standard key exchange.
